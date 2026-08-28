@@ -103,7 +103,7 @@ def fetch_bookings(ical_url, checkout_offset_days=0):
 def existing_uids(headers):
     """Pull every iCal UID already stored in Trabalhos, so we know what to skip."""
     uids = set()
-    params = {"fields[]": FLD_ICAL_UID, "pageSize": 100}
+    params = {"fields[]": FLD_ICAL_UID, "pageSize": 100, "returnFieldsByFieldId": "true"}
     offset = None
     while True:
         if offset:
